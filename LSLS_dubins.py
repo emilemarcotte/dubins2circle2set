@@ -702,6 +702,8 @@ all_x_trajectory = x_L0 + x_s01.tolist()[1:-1] + x_L1 + x_S_f.tolist()[1:]
 all_y_trajectory = y_L0 + y_s01.tolist()[1:-1] + y_L1 + y_S_f.tolist()[1:]
 # plt.plot(all_x_trajectory, all_y_trajectory, "c-")
 
+plt.plot(xc, yc, "go")
+
 plt.grid(False)
 plt.axis("equal")
 plt.show()

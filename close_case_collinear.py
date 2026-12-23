@@ -129,6 +129,7 @@ plt.plot(c1x, c1y, "go")
 # assert False, "Intentional code break!"
 c1 = plt.Circle((c1x, c1y), rho, fill=False, linestyle="--", color="g")
 ax.add_patch(c1)
+# print("c1x, c1y:", c1x, c1y)
 
 # Get the points for the first curved segment, and make sure angle range is ok, NEEDS TO BE GENERALIZED
 # if psi < thet0: # changed for L
@@ -179,9 +180,19 @@ plt.plot(x_L1, y_L1, "g-")
 
 # Show the final heading, NEEDS TO BE GENERALIZED
 plt.arrow(x_L1[-1], y_L1[-1], arrow_length*cos(thetf+pi/2), arrow_length*sin(thetf+pi/2), head_width=0.1)
+# print("xf, yf, thetf:", x_L1[-1], y_L1[-1], thetf)
 
 # Draw the dotted line showing colinearity of the points
 plt.plot([xT,xc],[yT,yc],"m--",linewidth=1)
+
+# Show the tangent point, NOT DONE!
+# print("xtc, ytc, thettc:", ??, ??)
+
+all_x_trajectory = x_L0 + pointsx.tolist()[1:] + x_L1[1:]
+all_y_trajectory = y_L0 + pointsy.tolist()[1:] + y_L1[1:]
+# plt.plot(all_x_trajectory, all_y_trajectory, "c-")
+path_array = np.array([all_x_trajectory, all_y_trajectory]).T
+# np.savetxt("close_collin.txt", path_array, delimiter=" ")
 
 plt.grid(False)
 plt.axis("equal")

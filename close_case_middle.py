@@ -152,6 +152,7 @@ ax.text(1.1,1, r'$\mathcal{T}$', fontsize=15)
 
 # point P
 # plt.plot(px, py, "ro")
+# print("px, py:", px, py)
 
 # Circle c1, 2 possibilities (NOT 4! c_x1 and c_y1 are NOT independent)
 # plt.plot(c1x_1, c1y_1, "mo")
@@ -160,6 +161,7 @@ ax.text(1.1,1, r'$\mathcal{T}$', fontsize=15)
 plt.plot(c1x_2, c1y_2, "go")
 c22 = plt.Circle((c1x_2, c1y_2), rho, fill=False, linestyle="--", color="g")
 ax.add_patch(c22)
+# print("c1x, c1y:", c1x, c1y)
 
 # Get the points for the first curved segment, and make sure angle range is ok, NEEDS TO BE GENERALIZED
 # if psi < thet0: # changed for L
@@ -198,7 +200,7 @@ thetf = atan2(y2-c1y,x2-c1x)%(2*pi)
 
 # Draw the last L, NEEDS TO BE GENERALIZED
 angles1 = np.linspace(psi+pi, thetf+pi/2+pi, 20)
-print(angles1)
+# print(angles1)
 x_L1 = []
 y_L1 = []
 for angle in angles1:
@@ -210,6 +212,13 @@ plt.plot(x_L1, y_L1, "g-")
 
 # Show the final heading, NEEDS TO BE GENERALIZED
 plt.arrow(x_L1[-1], y_L1[-1], arrow_length*cos(thetf+pi/2), arrow_length*sin(thetf+pi/2), head_width=0.1)
+# print("xf, yf, thetf:", x_L1[-1], y_L1[-1], thetf)
+
+all_x_trajectory = x_L0 + pointsx.tolist()[1:] + x_L1[1:]
+all_y_trajectory = y_L0 + pointsy.tolist()[1:] + y_L1[1:]
+# plt.plot(all_x_trajectory, all_y_trajectory, "c-")
+path_array = np.array([all_x_trajectory, all_y_trajectory]).T
+# np.savetxt("close_middle.txt", path_array, delimiter=" ")
 
 plt.grid(False)
 plt.axis("equal")
