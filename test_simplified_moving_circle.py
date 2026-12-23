@@ -1,8 +1,9 @@
 """
 This is a simplified case where we simply try to find the angle phi at which
 an agent "a" going at speed "va" would need to go to intercept an evader "e"
-going at speed "ve". Both are going in a straight line. The evader's
-trajectory has a heading of theta.
+going at speed "ve", given an initial position for both of those.
+Both are going in a straight line. The evader's trajectory has a heading
+of theta.
 """
 
 import numpy as np
